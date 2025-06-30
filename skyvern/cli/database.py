@@ -8,6 +8,7 @@ from rich.progress import Progress, SpinnerColumn, TextColumn
 from rich.prompt import Confirm
 
 from .console import console
+from security import safe_command
 
 
 def command_exists(command: str) -> bool:
@@ -16,7 +17,7 @@ def command_exists(command: str) -> bool:
 
 def run_command(command: str, check: bool = True) -> tuple[Optional[str], Optional[int]]:
     try:
-        result = subprocess.run(command, shell=True, check=check, capture_output=True, text=True)
+        result = safe_command.run(subprocess.run, command, shell=True, check=check, capture_output=True, text=True)
         return result.stdout.strip(), result.returncode
     except subprocess.CalledProcessError as e:
         console.print(f"[red]Error executing command: [bold]{command}[/bold][/red]", style="red")

@@ -6,6 +6,7 @@ import typer
 
 from skyvern.forge import app
 from skyvern.forge.sdk.api.files import get_skyvern_temp_dir
+from security import safe_command
 
 INTERVAL = 1
 LOG = structlog.get_logger()
@@ -17,8 +18,7 @@ async def run() -> None:
 
     while True:
         # run subprocess to take screenshot
-        subprocess.run(
-            f"xwd -root | xwdtopnm 2>/dev/null | pnmtopng > {png_file_path}", shell=True, env={"DISPLAY": ":99"}
+        safe_command.run(subprocess.run, f"xwd -root | xwdtopnm 2>/dev/null | pnmtopng > {png_file_path}", shell=True, env={"DISPLAY": ":99"}
         )
 
         # FIXME: upload screenshot to S3 with correct organization id

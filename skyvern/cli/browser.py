@@ -10,6 +10,7 @@ from rich.prompt import Confirm, Prompt
 from skyvern.utils import detect_os
 
 from .console import console
+from security import safe_command
 
 
 def get_default_chrome_location(host_system: str) -> str:
@@ -122,11 +123,11 @@ def setup_browser_config() -> tuple[str, Optional[str], Optional[str]]:
             )
             try:
                 if host_system in ["darwin", "linux"]:
-                    subprocess.Popen(f"nohup {chrome_cmd} > /dev/null 2>&1 &", shell=True)
+                    safe_command.run(subprocess.Popen, f"nohup {chrome_cmd} > /dev/null 2>&1 &", shell=True)
                 elif host_system == "windows":
-                    subprocess.Popen(f"start {chrome_cmd}", shell=True)
+                    safe_command.run(subprocess.Popen, f"start {chrome_cmd}", shell=True)
                 elif host_system == "wsl":
-                    subprocess.Popen(f"cmd.exe /c start {chrome_cmd}", shell=True)
+                    safe_command.run(subprocess.Popen, f"cmd.exe /c start {chrome_cmd}", shell=True)
             except Exception as e:  # pragma: no cover - CLI safeguards
                 console.print(f"[red]Error starting Chrome: {e}[/red]")
                 console.print("[italic]Please start Chrome manually using the command above.[/italic]")

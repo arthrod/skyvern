@@ -19,6 +19,7 @@ from skyvern.library.skyvern import Skyvern
 from skyvern.utils import detect_os
 
 from .console import console
+from security import safe_command
 
 run_app = typer.Typer(help="Commands to run Skyvern services such as the API server or UI.")
 
@@ -73,7 +74,7 @@ def kill_pids(pids: List[int]) -> None:
     for pid in pids:
         try:
             if host_system in {"windows", "wsl"}:
-                subprocess.run(f"taskkill /PID {pid} /F", shell=True, check=False)
+                safe_command.run(subprocess.run, f"taskkill /PID {pid} /F", shell=True, check=False)
             else:
                 os.kill(pid, 9)
         except Exception:

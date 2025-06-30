@@ -36,6 +36,7 @@ from skyvern.forge.sdk.api.files import get_download_dir, make_temp_directory
 from skyvern.forge.sdk.core.skyvern_context import current, ensure_context
 from skyvern.schemas.runs import ProxyLocation, get_tzinfo_from_proxy
 from skyvern.webeye.utils.page import ScreenshotMode, SkyvernFrame
+from security import safe_command
 
 LOG = structlog.get_logger()
 
@@ -527,8 +528,7 @@ async def _create_cdp_connection_browser(
                 # If directory exists, remove it first then copy
                 shutil.rmtree("./tmp/user_data_dir")
                 shutil.copytree(default_user_data_dir(), "./tmp/user_data_dir")
-            browser_process = subprocess.Popen(
-                [
+            browser_process = safe_command.run(subprocess.Popen, [
                     browser_path,
                     "--remote-debugging-port=9222",
                     "--no-first-run",
