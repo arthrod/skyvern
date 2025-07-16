@@ -16,6 +16,7 @@ from skyvern.forge.sdk.schemas.task_v2 import TaskV2, TaskV2Request
 from skyvern.forge.sdk.schemas.tasks import TaskRequest, TaskResponse, TaskStatus
 from skyvern.forge.sdk.workflow.models.workflow import WorkflowRequestBody, WorkflowRunResponseBase, WorkflowRunStatus
 from skyvern.schemas.runs import ProxyLocation
+from security import safe_requests
 
 
 class TaskOutput(BaseModel):
@@ -67,7 +68,7 @@ class SkyvernClient:
         """Get a task by id."""
         url = f"{self.base_url}/tasks/{task_id}"
         headers = {"x-api-key": self.credentials}
-        response = requests.get(url, headers=headers)
+        response = safe_requests.get(url, headers=headers)
         assert response.status_code == 200, f"Expected to get task response status 200, but got {response.status_code}"
         return TaskResponse(**response.json())
 
@@ -102,7 +103,7 @@ class Evaluator:
                 return f.read()
 
         elif url.startswith("http://") or url.startswith("https://"):
-            response = requests.get(url)
+            response = safe_requests.get(url)
             assert response.status_code == 200, (
                 f"Expected screenshot download response is 200, but got {response.status_code}"
             )
@@ -133,7 +134,7 @@ class Evaluator:
                 return f.read()
 
         elif screenshot_url.startswith("http://") or screenshot_url.startswith("https://"):
-            response = requests.get(screenshot_url)
+            response = safe_requests.get(screenshot_url)
             assert response.status_code == 200, (
                 f"Expected screenshot download response is 200, but got {response.status_code}"
             )

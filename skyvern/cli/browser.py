@@ -10,6 +10,7 @@ from rich.prompt import Confirm, Prompt
 from skyvern.utils import detect_os
 
 from .console import console
+from security import safe_requests
 
 
 def get_default_chrome_location(host_system: str) -> str:
@@ -83,7 +84,7 @@ def setup_browser_config() -> tuple[str, Optional[str], Optional[str]]:
             f"[bold green]Checking if Chrome is already running with remote debugging on port {default_port}..."
         ) as status:
             try:
-                response = requests.get(version_url, timeout=2)
+                response = safe_requests.get(version_url, timeout=2)
                 if response.status_code == 200:
                     try:
                         browser_info = response.json()
