@@ -57,7 +57,7 @@ class PromptEngine:
 
             self.model = self.get_closest_match(self.model, model_names)
 
-            self.env = Environment(loader=FileSystemLoader(models_dir))
+            self.env = Environment(loader=FileSystemLoader(models_dir), autoescape=True)
         except Exception:
             LOG.error("Error initializing PromptEngine.", model=model, exc_info=True)
             raise
