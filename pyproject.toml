@@ -91,7 +91,7 @@ pydevd-pycharm = "^233.6745.319"
 ipython = "^8.17.2"
 typer = "^0.16.0"
 ipykernel = "^6.26.0"
-notebook = "^7.0.6"
+notebook = "^7.5.6"
 freezegun = "^1.2.2"
 snoop = "^0.4.3"
 rich = {extras = ["jupyter"], version = "^13.7.0"}
